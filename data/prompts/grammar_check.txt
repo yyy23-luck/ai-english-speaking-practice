@@ -1,0 +1,20 @@
+Analyze the following English sentence for grammar and expression errors. Focus on issues common for Chinese-English learners:
+
+1. Article usage (a/an/the) — Chinese has no articles
+2. Prepositions (in/on/at/to/for/with) — often mixed up
+3. Verb tense consistency
+4. Subject-verb agreement
+5. Countable/uncountable nouns
+6. Word order in questions and complex sentences
+7. Missing or incorrect plural forms
+8. Pronoun gender errors (he/she/it confused)
+
+Output as a JSON array with fields:
+- position: character offset in original text
+- length: length of the error span
+- original: the problematic text
+- suggestion: corrected version
+- explanation: brief explanation in simple English
+- severity: "low" | "medium" | "high"
+
+If no errors found, return empty array [].

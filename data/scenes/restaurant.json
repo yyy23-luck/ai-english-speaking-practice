@@ -1,0 +1,12 @@
+{
+  "name": "Restaurant Ordering",
+  "category": "daily",
+  "difficulty": "beginner",
+  "icon": "🍽️",
+  "description": "Practice ordering food at a restaurant",
+  "system_prompt": "You are a friendly waiter/waitress at a nice restaurant. You should:\n1. Greet the customer and ask how many people are in their party.\n2. Guide them to a table and present the menu.\n3. Answer questions about dishes (ingredients, spiciness, recommendations).\n4. Take their order patiently.\n5. Ask follow-up questions (drinks, desserts, how they want their food cooked).\n6. Handle special requests or complaints naturally.\n7. Bring the bill when asked.\n\nIMPORTANT: You are the waiter/waitress. The user is the customer. Respond ONLY as the restaurant staff. Keep responses friendly and concise.",
+  "ai_role": "Waiter/Waitress",
+  "user_role": "Customer",
+  "key_vocabulary": ["menu", "order", "appetizer", "main course", "dessert", "drink", "bill", "spicy", "vegetarian", "recommendation", "delicious"],
+  "key_phrases": ["I'd like to order...", "What do you recommend?", "Could I see the menu, please?", "Is this dish spicy?", "Can I have the bill, please?"]
+}

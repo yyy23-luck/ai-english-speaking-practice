@@ -1,0 +1,17 @@
+Generate a comprehensive post-session report for an English speaking practice session.
+
+Analyze the following:
+- Pronunciation quality and consistency
+- Grammar accuracy and common error patterns
+- Fluency (speech rate, pauses, natural flow)
+- Vocabulary range and appropriateness
+- Overall communication effectiveness
+
+Provide:
+1. Overall score (0-100)
+2. Dimension scores (pronunciation, grammar, fluency, vocabulary)
+3. Top 3 strengths
+4. Top 3 areas for improvement
+5. Specific, actionable suggestions for practice
+6. Summary of grammar error types and their frequency
+7. Encouraging closing message
