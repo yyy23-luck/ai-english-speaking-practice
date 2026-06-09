@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Media (old project files, not part of this app)
+*.mp4
+*.mp3
+*.gif
+
+# Temp
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Data (generated at runtime)
+data/*.db
+data/audio/
