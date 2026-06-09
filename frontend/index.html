@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗣️ English Speaking Practice</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">🗣️ SpeakUp</h1>
+                <p class="subtitle">English Speaking Practice</p>
+            </div>
+
+            <!-- Scene Selection -->
+            <div class="sidebar-section">
+                <h3 class="section-title">📋 Choose a Scene</h3>
+                <div class="scene-list" id="sceneList">
+                    <div class="loading">Loading scenes...</div>
+                </div>
+            </div>
+
+            <!-- Session Info -->
+            <div class="sidebar-section" id="sessionInfo" style="display:none;">
+                <h3 class="section-title">📊 Current Session</h3>
+                <div class="session-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Turns</span>
+                        <span class="stat-value" id="turnCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="sessionTime">00:00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pron.</span>
+                        <span class="stat-value" id="livePronScore">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Grammar</span>
+                        <span class="stat-value" id="liveGrammarScore">--</span>
+                    </div>
+                </div>
+                <button class="btn btn-danger btn-full" id="endSessionBtn" onclick="endSession()">
+                    ⏹ End Session & Get Report
+                </button>
+            </div>
+
+            <!-- Past Sessions -->
+            <div class="sidebar-section">
+                <h3 class="section-title">📚 Past Sessions</h3>
+                <div class="past-sessions" id="pastSessions">
+                    <p class="text-muted">No past sessions yet</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <span class="current-scene" id="currentSceneDisplay">Select a scene to start</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot offline"></span>
+                        <span class="status-text">Disconnected</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area" id="chatArea">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">🎯</div>
+                    <h2>Welcome to SpeakUp!</h2>
+                    <p>Choose a scene from the left panel to start practicing English conversation.</p>
+                    <div class="welcome-tips">
+                        <div class="tip-card">
+                            <span class="tip-icon">🎤</span>
+                            <span>Speak naturally — the AI will respond like a real person</span>
+                        </div>
+                        <div class="tip-card">
+                            <span class="tip-icon">📝</span>
+                            <span>Get instant feedback on pronunciation and grammar</span>
+                        </div>
+                        <div class="tip-card">
+                            <span class="tip-icon">📈</span>
+                            <span>Track your progress over time with detailed reports</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat messages -->
+                <div class="chat-messages" id="chatMessages"></div>
+
+                <!-- Grammar feedback popup -->
+                <div class="grammar-feedback" id="grammarFeedback" style="display:none;">
+                    <div class="feedback-header">
+                        <span>🔍 Grammar Check</span>
+                        <button class="btn-close" onclick="hideGrammarFeedback()">×</button>
+                    </div>
+                    <div class="feedback-body" id="grammarFeedbackBody"></div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <!-- Status Indicator -->
+                <div class="status-bar">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="pulse-dot idle"></span>
+                        <span id="statusText">Ready — Select a scene to begin</span>
+                    </div>
+                    <div class="pronunciation-badge" id="pronBadge" style="display:none;">
+                        <span class="badge-label">Pronunciation</span>
+                        <span class="badge-score" id="pronBadgeScore">--</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <div class="main-controls">
+                        <button class="btn-record" id="recordBtn" onclick="toggleRecording()" disabled>
+                            <span class="record-icon">🎤</span>
+                            <span class="record-text">Start Speaking</span>
+                        </button>
+
+                        <div class="divider-text">or type</div>
+
+                        <div class="text-input-group">
+                            <input
+                                type="text"
+                                class="text-input"
+                                id="textInput"
+                                placeholder="Type your message here..."
+                                disabled
+                                onkeypress="handleTextKeypress(event)"
+                            />
+                            <button class="btn-send" id="sendBtn" onclick="sendTextMessage()" disabled>
+                                ➤
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <span class="action-label">Quick phrases:</span>
+                        <button class="btn-phrase" onclick="usePhrase('I agree, but...')">I agree, but...</button>
+                        <button class="btn-phrase" onclick="usePhrase('Could you repeat that?')">Could you repeat that?</button>
+                        <button class="btn-phrase" onclick="usePhrase('In my opinion...')">In my opinion...</button>
+                        <button class="btn-phrase" onclick="usePhrase('That\'s a good point.')">That's a good point.</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel (Feedback & Scores) -->
+        <aside class="right-panel" id="rightPanel">
+            <!-- Pronunciation Feedback -->
+            <div class="panel-section" id="pronPanel">
+                <h3 class="panel-title">🎯 Pronunciation</h3>
+                <div class="score-ring-container">
+                    <canvas id="pronScoreRing" width="120" height="120"></canvas>
+                    <div class="score-center" id="pronScoreCenter">--</div>
+                </div>
+                <div class="score-breakdown" id="pronBreakdown">
+                    <div class="breakdown-item">
+                        <span>Phonemes</span>
+                        <div class="mini-bar"><div class="mini-fill" id="phonemeBar" style="width:0%"></div></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Prosody</span>
+                        <div class="mini-bar"><div class="mini-fill" id="prosodyBar" style="width:0%"></div></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Fluency</span>
+                        <div class="mini-bar"><div class="mini-fill" id="fluencyBar" style="width:0%"></div></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Stress</span>
+                        <div class="mini-bar"><div class="mini-fill" id="stressBar" style="width:0%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Chart -->
+            <div class="panel-section" id="progressPanel">
+                <h3 class="panel-title">📈 Progress Trend</h3>
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <div class="progress-summary" id="progressSummary">
+                    <p class="text-muted">Complete sessions to see your progress</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Session Report</h2>
+                <button class="btn-close" onclick="closeReport()">×</button>
+            </div>
+            <div class="modal-body" id="reportContent"></div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeReport()">Continue Practicing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/app.js"></script>
+    <script src="/js/audio.js"></script>
+    <script src="/js/websocket.js"></script>
+    <script src="/js/ui.js"></script>
+</body>
+</html>
