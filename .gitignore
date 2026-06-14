@@ -1,27 +1,8 @@
-# Secrets
-.env
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
+node_modules/
 dist/
-build/
-
-# Media (old project files, not part of this app)
-*.mp4
-*.mp3
-*.gif
-
-# Temp
-*.tmp
+*.local
+.env
+.env.local
 *.log
-
-# IDE
-.vscode/
-.idea/
-
-# Data (generated at runtime)
-data/*.db
-data/audio/
+tsconfig.tsbuildinfo
+.DS_Store
